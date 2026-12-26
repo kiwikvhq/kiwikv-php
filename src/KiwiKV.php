@@ -15,7 +15,7 @@ namespace KiwiKV;
  */
 final class KiwiKV
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
     public const DEFAULT_BASE_URL = 'https://api.kiwikv.my.id';
 
     public readonly string $baseUrl;
@@ -48,7 +48,8 @@ final class KiwiKV
      */
     public function request(string $method, string $path, ?string $body = null, array $headers = []): Response
     {
-        return $this->send($method, $path, $headers, $body);
+        // Without the "/", the path could change the host the key goes to.
+        return $this->send($method, str_starts_with($path, '/') ? $path : "/$path", $headers, $body);
     }
 
     /**

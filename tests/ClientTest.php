@@ -175,6 +175,15 @@ final class ClientTest extends TestCase
         self::assertStringNotContainsString('kiwi_new', print_r($got->client, true));
     }
 
+    public function testOtherCallsStayOnTheSameHost(): void
+    {
+        self::$fake->answer([200, self::TEXT, 'x']);
+        foreach (['/usage', 'usage', '@other.test/x', '.other.test/x'] as $path) {
+            self::assertSame(200, $this->kv->request('GET', $path)->status);
+        }
+        self::assertSame(['/usage', '/usage', '/@other.test/x', '/.other.test/x'], array_column(self::$fake->calls(), 'path'));
+    }
+
     public function testNoAnswerIsANetworkError(): void
     {
         $this->expectException(NetworkError::class);
