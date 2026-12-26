@@ -5,11 +5,8 @@ A small client for [kiwikv](https://kiwikv.my.id), a key-value store with versio
 PHP 8.1 or newer with the curl extension. No other dependencies.
 
 ```sh
-composer config repositories.kiwikv vcs https://github.com/kiwikvhq/kiwikv-php
 composer require kiwikv/kiwikv
 ```
-
-The package isn't on Packagist yet, so the first line tells Composer where it is.
 
 ```php
 use KiwiKV\KiwiKV;
@@ -158,8 +155,7 @@ Bugs and ideas: https://github.com/kiwikvhq/kiwikv-php/issues
 ## Releasing
 
 1. Change `KiwiKV::VERSION`.
-2. Tag the commit (`v0.1.0`): Composer takes the version from the tag.
-3. For Packagist: submit the repository's address once at https://packagist.org/packages/submit.
+2. Tag the commit (`v0.1.1`): Composer and Packagist take the version from the tag.
 
 ## License
 
