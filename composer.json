@@ -1,0 +1,29 @@
+{
+    "name": "kiwikv/kiwikv",
+    "description": "Client for kiwikv: a key-value store with version history, expiring keys, counters and compare-and-swap.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["kiwikv", "key-value", "kv", "database", "versioning"],
+    "homepage": "https://kiwikv.my.id/docs",
+    "support": {
+        "issues": "https://github.com/kiwikvhq/kiwikv-php/issues",
+        "source": "https://github.com/kiwikvhq/kiwikv-php"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": { "KiwiKV\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "KiwiKV\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
